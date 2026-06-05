@@ -8,103 +8,109 @@
 <meta name="apple-mobile-web-app-title" content="결혼 준비"/>
 <meta name="theme-color" content="#ffffff"/>
 <title>결혼 준비 예산 관리</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
 <style>
 :root {
-  --pink: #f472b6;
-  --pink-light: #fdf2f8;
-  --pink-mid: #fbcfe8;
-  --rose: #e11d48;
+  --brown: #8B5E3C;
+  --brown-dark: #6B4226;
+  --brown-light: #F5EDE4;
+  --brown-mid: #D4A98A;
+  --brown-pale: #FBF5EF;
+  --rose: #c0392b;
   --green: #059669;
   --green-light: #ecfdf5;
   --amber: #d97706;
   --amber-light: #fffbeb;
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-400: #9ca3af;
-  --gray-600: #4b5563;
-  --gray-800: #1f2937;
-  --gray-900: #111827;
+  --gray-50: #f9f7f5;
+  --gray-100: #f0ece8;
+  --gray-200: #e0d6ce;
+  --gray-300: #c4b5a8;
+  --gray-400: #9c8878;
+  --gray-600: #5c4a3a;
+  --gray-800: #3a2a1e;
+  --gray-900: #221810;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans KR', sans-serif; color: var(--gray-900); }
+html, body { height: 100%; background: var(--gray-50); font-family: 'Pretendard', sans-serif; color: var(--gray-900); }
 
-/* Header */
 .header { background: #fff; border-bottom: 1px solid var(--gray-200); padding: 16px 16px 12px; position: sticky; top: 0; z-index: 10; }
-.header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.header-title { font-size: 18px; font-weight: 600; color: var(--gray-900); }
-.header-title span { color: var(--pink); }
-.btn-add-main { background: var(--pink); color: #fff; border: none; border-radius: var(--radius-sm); padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 5px; font-family: inherit; }
+.header-top { display: flex; align-items: center; justify-content: space-between; }
+.header-title { font-size: 18px; font-weight: 600; }
+.header-title span { color: var(--brown); }
+.btn-add-main { background: var(--brown); color: #fff; border: none; border-radius: var(--radius-sm); padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; }
 .btn-add-main:active { opacity: 0.85; }
 
-/* Summary cards */
 .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px; }
-.metric { background: #fff; border-radius: var(--radius-md); padding: 12px 14px; box-shadow: var(--shadow); }
-.metric-label { font-size: 11px; color: var(--gray-400); margin-bottom: 4px; font-weight: 500; letter-spacing: 0.3px; }
-.metric-value { font-size: 16px; font-weight: 600; color: var(--gray-900); }
+.metric { background: #fff; border-radius: var(--radius-md); padding: 12px 14px; box-shadow: var(--shadow); border: 1px solid var(--gray-300); }
+.metric-label { font-size: 11px; color: var(--gray-400); margin-bottom: 4px; font-weight: 500; }
+.metric-value { font-size: 15px; font-weight: 600; color: var(--gray-900); }
 .metric-value.success { color: var(--green); }
 .metric-value.danger { color: var(--rose); }
-.metric-value.info { color: #7c3aed; }
+.metric-value.info { color: var(--brown); }
 
-/* Savings box */
 .savings-wrap { padding: 0 16px 14px; }
-.savings-box { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border: 1px solid var(--pink-mid); border-radius: var(--radius-lg); padding: 14px; }
-.savings-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.savings-box { background: linear-gradient(135deg, var(--brown-pale) 0%, var(--brown-light) 100%); border: 1px solid var(--brown-mid); border-radius: var(--radius-lg); padding: 14px; }
+.savings-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
 .savings-title { font-size: 13px; font-weight: 600; color: var(--gray-800); }
 .savings-edit { display: flex; align-items: center; gap: 6px; }
-.savings-edit input { width: 120px; font-size: 12px; padding: 5px 8px; border: 1px solid var(--pink-mid); border-radius: var(--radius-sm); background: #fff; color: var(--gray-900); font-family: inherit; }
-.savings-edit button { font-size: 11px; padding: 5px 10px; border-radius: var(--radius-sm); border: none; background: var(--pink); color: #fff; cursor: pointer; font-family: inherit; font-weight: 500; }
+.savings-edit input { width: 130px; font-size: 12px; padding: 5px 8px; border: 1px solid var(--brown-mid); border-radius: var(--radius-sm); background: #fff; color: var(--gray-900); font-family: inherit; text-align: right; }
+.savings-edit button { font-size: 11px; padding: 5px 10px; border-radius: var(--radius-sm); border: none; background: var(--brown); color: #fff; cursor: pointer; font-family: inherit; font-weight: 500; }
 .savings-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-.savings-num-label { font-size: 11px; color: var(--gray-600); margin-bottom: 2px; }
-.savings-num-val { font-size: 15px; font-weight: 600; }
+.savings-num-label { font-size: 11px; color: var(--gray-600); margin-bottom: 4px; font-weight: 500; }
+.savings-num-val { font-size: 15px; font-weight: 700; }
 .savings-num-val.good { color: var(--green); }
 .savings-num-val.bad { color: var(--rose); }
-.progress-bar { height: 6px; background: var(--pink-mid); border-radius: 99px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 99px; background: var(--pink); transition: width .4s ease; }
+.progress-bar { height: 6px; background: var(--brown-mid); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; background: var(--brown); transition: width .4s ease; }
 .progress-label { font-size: 11px; color: var(--gray-600); margin-top: 5px; }
 
-/* Tabs */
-.tabs-wrap { padding: 0 16px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.tabs-wrap::-webkit-scrollbar { display: none; }
-.tabs { display: flex; gap: 6px; width: max-content; }
-.tab { background: #fff; border: 1px solid var(--gray-200); border-radius: 99px; padding: 6px 14px; font-size: 13px; color: var(--gray-600); cursor: pointer; white-space: nowrap; font-family: inherit; font-weight: 500; }
-.tab.active { background: var(--gray-900); color: #fff; border-color: var(--gray-900); }
+/* Filters */
+.filters-wrap { padding: 0 16px 10px; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { background: #fff; border: 1px solid var(--gray-200); border-radius: 99px; padding: 5px 13px; font-size: 12px; color: var(--gray-600); cursor: pointer; white-space: nowrap; font-family: inherit; font-weight: 500; flex-shrink: 0; }
+.tab.active { background: var(--brown-dark); color: #fff; border-color: var(--brown-dark); }
+.tab.active.status-done { background: var(--green); border-color: var(--green); }
+.tab.active.status-partial { background: var(--amber); border-color: var(--amber); }
+.tab.active.status-pending { background: var(--gray-400); border-color: var(--gray-400); }
+.filter-divider { margin: 8px 0; }
 
-/* Section header */
 .section-header { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 10px; }
-.section-title { font-size: 14px; font-weight: 600; color: var(--gray-600); }
+.section-title { font-size: 13px; font-weight: 600; color: var(--gray-600); }
 
-/* Item cards */
 .items-list { padding: 0 16px 100px; }
 .item-card { background: #fff; border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
 .item-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .item-emoji { font-size: 20px; }
 .item-name { font-size: 14px; font-weight: 600; flex: 1; color: var(--gray-900); }
-.badge { font-size: 11px; padding: 3px 8px; border-radius: 99px; font-weight: 500; }
+.badge { font-size: 11px; padding: 3px 8px; border-radius: 99px; font-weight: 500; white-space: nowrap; }
 .badge-done { background: var(--green-light); color: var(--green); }
 .badge-partial { background: var(--amber-light); color: var(--amber); }
 .badge-pending { background: var(--gray-100); color: var(--gray-400); }
-.stages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.stage { border-radius: var(--radius-sm); padding: 10px; border: 1px solid var(--gray-200); background: var(--gray-50); }
+
+/* Stages */
+.stages { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.stage { border-radius: var(--radius-sm); padding: 10px 12px; border: 1px solid var(--gray-200); background: var(--gray-50); }
 .stage.paid { border-color: #a7f3d0; background: var(--green-light); }
 .stage.unpaid-has { border-color: #fde68a; background: var(--amber-light); }
-.stage-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.stage-lbl { font-size: 10px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.4px; }
+.stage-row { display: flex; align-items: center; gap: 8px; }
+.stage-lbl { font-size: 11px; font-weight: 600; color: var(--gray-400); min-width: 70px; }
 .stage-lbl.done { color: var(--green); }
 .stage-lbl.warn { color: var(--amber); }
-.stage-btn { font-size: 10px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--gray-200); background: #fff; color: var(--gray-600); cursor: pointer; font-family: inherit; }
-.stage-btn:active { background: var(--gray-100); }
-.stage-amt { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+.stage-amt { font-size: 14px; font-weight: 600; color: var(--gray-900); flex: 1; }
 .stage-amt.done { color: var(--green); }
-.stage-date { font-size: 10px; color: var(--gray-400); margin-top: 2px; }
+.stage-meta { font-size: 10px; color: var(--gray-400); margin-top: 3px; }
+.stage-actions { display: flex; gap: 5px; }
+.stage-btn { font-size: 10px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--gray-200); background: #fff; color: var(--gray-600); cursor: pointer; font-family: inherit; white-space: nowrap; }
+.stage-btn:active { background: var(--gray-100); }
+.stage-btn.del-btn { color: var(--rose); border-color: #fecdd3; }
+.add-stage-btn { width: 100%; border: 1px dashed var(--gray-200); border-radius: var(--radius-sm); padding: 8px; font-size: 12px; color: var(--gray-400); background: transparent; cursor: pointer; font-family: inherit; }
+.add-stage-btn:active { background: var(--gray-50); }
+
 .item-totals { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100); margin-bottom: 10px; flex-wrap: wrap; }
 .item-total-col { display: flex; flex-direction: column; gap: 1px; }
 .item-total-label { font-size: 10px; color: var(--gray-400); font-weight: 500; }
@@ -119,7 +125,6 @@ html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans K
 .btn-action:active { background: var(--gray-100); }
 .btn-action.del { color: var(--rose); }
 
-/* Empty state */
 .empty { text-align: center; padding: 48px 16px; color: var(--gray-400); }
 .empty-icon { font-size: 40px; margin-bottom: 12px; }
 .empty-text { font-size: 14px; }
@@ -129,15 +134,16 @@ html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans K
 .overlay.open { display: flex; }
 .sheet { background: #fff; border-radius: 20px 20px 0 0; width: 100%; max-width: 480px; padding: 20px 20px 40px; max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .sheet-handle { width: 36px; height: 4px; background: var(--gray-200); border-radius: 99px; margin: 0 auto 16px; }
-.sheet h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--gray-900); }
+.sheet h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
 .form-row { margin-bottom: 12px; }
 .form-row label { display: block; font-size: 12px; color: var(--gray-600); margin-bottom: 4px; font-weight: 500; }
 .form-row input, .form-row select { width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: #fff; color: var(--gray-900); font-family: inherit; -webkit-appearance: none; }
-.form-row input:focus, .form-row select:focus { outline: none; border-color: var(--pink); }
+.form-row input:focus, .form-row select:focus { outline: none; border-color: var(--brown); }
+.form-row input.text-right { text-align: right; }
 .form-section { font-size: 12px; font-weight: 600; color: var(--gray-600); margin: 14px 0 8px; padding-top: 10px; border-top: 1px solid var(--gray-100); }
 .form-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sheet-btns { display: flex; gap: 8px; margin-top: 16px; }
-.btn-primary { flex: 1; background: var(--pink); color: #fff; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.btn-primary { flex: 1; background: var(--brown); color: #fff; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
 .btn-primary:active { opacity: 0.85; }
 .btn-secondary { flex: 1; background: var(--gray-100); color: var(--gray-600); border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
 .btn-delete-confirm { flex: 1; background: #fee2e2; color: var(--rose); border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
@@ -155,11 +161,16 @@ html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans K
 
 <div id="summaryEl"></div>
 <div class="savings-wrap" id="savingsEl"></div>
-<div class="tabs-wrap"><div class="tabs" id="tabsEl"></div></div>
-<div class="section-header"><span class="section-title" id="sectionTitle"></span></div>
+
+<div class="filters-wrap">
+  <div class="tabs" id="catTabsEl" style="margin-bottom:8px;"></div>
+  <div class="tabs" id="statusTabsEl"></div>
+</div>
+
+<div style="height:10px;"></div>
 <div class="items-list" id="itemsEl"></div>
 
-<!-- 항목 추가/수정 -->
+<!-- 항목 추가/수정 모달 -->
 <div class="overlay" id="itemModal">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -177,19 +188,7 @@ html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans K
       </select>
     </div>
     <div class="form-row"><label>항목명</label><input type="text" id="fName" placeholder="예: 예식장 대관료"/></div>
-    <div class="form-row"><label>총 예산 (원)</label><input type="number" id="fTotal" inputmode="numeric" placeholder="예: 8000000"/></div>
-    <div class="form-section">1차 결제 (계약금)</div>
-    <div class="form-grid2">
-      <div class="form-row"><label>금액 (원)</label><input type="number" id="f1Amt" inputmode="numeric" placeholder="예: 1000000"/></div>
-      <div class="form-row"><label>결제일</label><input type="date" id="f1Date"/></div>
-    </div>
-    <div class="form-row"><label>메모</label><input type="text" id="f1Note" placeholder="선택 사항"/></div>
-    <div class="form-section">2차 결제 (잔금)</div>
-    <div class="form-grid2">
-      <div class="form-row"><label>금액 (원)</label><input type="number" id="f2Amt" inputmode="numeric" placeholder="예: 7000000"/></div>
-      <div class="form-row"><label>결제(예정)일</label><input type="date" id="f2Date"/></div>
-    </div>
-    <div class="form-row"><label>메모</label><input type="text" id="f2Note" placeholder="선택 사항"/></div>
+    <div class="form-row"><label>총 예산 (원)</label><input type="text" id="fTotal" inputmode="numeric" placeholder="예: 8,000,000" class="text-right" oninput="fmtInput(this)"/></div>
     <div class="sheet-btns">
       <button class="btn-secondary" onclick="closeItemModal()">취소</button>
       <button class="btn-primary" onclick="saveItem()">저장</button>
@@ -197,14 +196,24 @@ html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans K
   </div>
 </div>
 
-<!-- 결제 입력 -->
+<!-- 결제 입력 모달 -->
 <div class="overlay" id="spModal">
   <div class="sheet">
     <div class="sheet-handle"></div>
     <h3 id="spTitle">결제 입력</h3>
-    <div class="form-row"><label>결제 금액 (원)</label><input type="number" id="spAmt" inputmode="numeric" placeholder="금액 입력"/></div>
-    <div class="form-row"><label>결제일</label><input type="date" id="spDate"/></div>
+    <div class="form-row"><label>금액 (원)</label><input type="text" id="spAmt" inputmode="numeric" placeholder="예: 1,000,000" class="text-right" oninput="fmtInput(this)"/></div>
+    <div class="form-row"><label>결제(예정)일</label><input type="date" id="spDate"/></div>
     <div class="form-row"><label>메모</label><input type="text" id="spNote" placeholder="선택 사항"/></div>
+    <!-- 결제완료 토글 -->
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:4px;">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800);">결제 완료</div>
+        <div style="font-size:11px;color:var(--gray-400);margin-top:2px;" id="spPaidHint">결제 완료 시 활성화하세요</div>
+      </div>
+      <button id="spPaidToggle" onclick="toggleSpPaid()" style="width:48px;height:28px;border-radius:99px;border:none;cursor:pointer;transition:background .2s;position:relative;background:var(--gray-200);">
+        <span id="spPaidKnob" style="position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);"></span>
+      </button>
+    </div>
     <div class="sheet-btns">
       <button class="btn-secondary" onclick="closeSpModal()">취소</button>
       <button class="btn-primary" onclick="saveStagePayment()">저장</button>
@@ -212,11 +221,11 @@ html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans K
   </div>
 </div>
 
-<!-- 삭제 확인 -->
+<!-- 삭제 확인 모달 -->
 <div class="overlay" id="deleteModal">
   <div class="sheet">
     <div class="sheet-handle"></div>
-    <h3>항목 삭제</h3>
+    <h3>삭제 확인</h3>
     <p class="delete-msg" id="deleteMsg"></p>
     <div class="sheet-btns">
       <button class="btn-secondary" onclick="closeDeleteModal()">취소</button>
@@ -228,15 +237,26 @@ html, body { height: 100%; background: var(--gray-50); font-family: 'Noto Sans K
 <script>
 const EMOJIS={'예식장':'💒','스드메':'💄','허니문':'✈️','예물':'💍','혼수':'🏠','청첩장':'📬','케이터링':'🍽️','기타':'📦'};
 const today=new Date().toISOString().slice(0,10);
-const STORAGE_KEY='wedding_budget_items';
+const STORAGE_KEY='wedding_budget_items_v2';
 const SAVINGS_KEY='wedding_budget_savings';
 
+// ── 천단위 콤마 포맷 ──
+function fmtNum(n){return Math.round(n||0).toLocaleString('ko-KR');}
+function fmtWon(n){return fmtNum(n)+'원';}
+function parseComma(s){return parseInt((s||'').replace(/,/g,''))||0;}
+function fmtInput(el){
+  const raw=el.value.replace(/,/g,'').replace(/[^0-9]/g,'');
+  el.value=raw?parseInt(raw).toLocaleString('ko-KR'):'';
+}
+
 let savings=parseInt(localStorage.getItem(SAVINGS_KEY))||0;
-let activeTab='전체';
+let activeCats=new Set(); // 비어있으면 전체
+let activeStatuses=new Set(); // 비어있으면 전체
 let editId=null;
 let nextId=100;
-let spContext=null;
-let deleteTargetId=null;
+let spContext=null; // {itemId, stageIdx}
+let spPaid=false;  // 결제완료 토글 상태
+let deleteContext=null; // {type:'item',id} or {type:'stage',itemId,stageIdx}
 
 function loadItems(){
   try{const s=localStorage.getItem(STORAGE_KEY);return s?JSON.parse(s):[];}catch(e){return[];}
@@ -248,19 +268,49 @@ function saveItems(){
 
 let items=loadItems();
 if(!items.length){
+  // 기존 데이터 마이그레이션 시도 (이전 버전 키)
+  try{
+    const old=localStorage.getItem('wedding_budget_items');
+    if(old){
+      const parsed=JSON.parse(old);
+      items=parsed.map(i=>({
+        ...i,
+        stages: i.stages || [
+          {...(i.s1||{amt:0,date:'',note:'',paid:false}), label:'1차 계약금'},
+          {...(i.s2||{amt:0,date:'',note:'',paid:false}), label:'2차 잔금'},
+        ]
+      }));
+    }
+  }catch(e){}
+}
+if(!items.length){
   items=[
-    {id:1,cat:'예식장',name:'예식장 대관료',total:8000000,s1:{amt:2000000,date:'2025-03-10',note:'계약 완료',paid:true},s2:{amt:6000000,date:'2025-10-01',note:'식 전날',paid:false}},
-    {id:2,cat:'스드메',name:'스튜디오 촬영',total:2500000,s1:{amt:500000,date:'2025-02-20',note:'',paid:true},s2:{amt:2000000,date:'2025-04-15',note:'촬영 당일',paid:true}},
-    {id:3,cat:'스드메',name:'드레스 & 메이크업',total:2000000,s1:{amt:500000,date:'2025-03-05',note:'',paid:true},s2:{amt:1500000,date:'2025-10-01',note:'잔금 날짜 미정',paid:false}},
-    {id:4,cat:'허니문',name:'하와이 항공+호텔',total:5000000,s1:{amt:0,date:'',note:'',paid:false},s2:{amt:0,date:'',note:'',paid:false}},
-    {id:5,cat:'예물',name:'예물 반지',total:3000000,s1:{amt:1000000,date:'2025-04-01',note:'',paid:true},s2:{amt:2000000,date:'2025-09-01',note:'',paid:false}},
+    {id:1,cat:'예식장',name:'예식장 대관료',total:8000000,stages:[
+      {label:'1차 계약금',amt:2000000,date:'2025-03-10',note:'계약 완료',paid:true},
+      {label:'2차 잔금',amt:6000000,date:'2025-10-01',note:'식 전날',paid:false}
+    ]},
+    {id:2,cat:'스드메',name:'스튜디오 촬영',total:2500000,stages:[
+      {label:'1차 계약금',amt:500000,date:'2025-02-20',note:'',paid:true},
+      {label:'2차 잔금',amt:2000000,date:'2025-04-15',note:'촬영 당일',paid:true}
+    ]},
+    {id:3,cat:'스드메',name:'드레스 & 메이크업',total:2000000,stages:[
+      {label:'1차 계약금',amt:500000,date:'2025-03-05',note:'',paid:true},
+      {label:'2차 잔금',amt:1500000,date:'2025-10-01',note:'잔금 날짜 미정',paid:false}
+    ]},
+    {id:4,cat:'허니문',name:'하와이 항공+호텔',total:5000000,stages:[
+      {label:'1차 계약금',amt:0,date:'',note:'',paid:false},
+      {label:'2차 잔금',amt:0,date:'',note:'',paid:false}
+    ]},
+    {id:5,cat:'예물',name:'예물 반지',total:3000000,stages:[
+      {label:'1차 계약금',amt:1000000,date:'2025-04-01',note:'',paid:true},
+      {label:'2차 잔금',amt:2000000,date:'2025-09-01',note:'',paid:false}
+    ]},
   ];
   saveItems();
 }
 nextId=Math.max(...items.map(i=>i.id))+1;
 
-function fmt(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
-function paidAmt(item){return(item.s1.paid?item.s1.amt:0)+(item.s2.paid?item.s2.amt:0);}
+function paidAmt(item){return item.stages.reduce((s,st)=>s+(st.paid?st.amt:0),0);}
 function calcTotals(){
   const totalBudget=items.reduce((s,i)=>s+i.total,0);
   const totalPaid=items.reduce((s,i)=>s+paidAmt(i),0);
@@ -270,7 +320,7 @@ function calcTotals(){
 }
 function overallStatus(item){
   const p=paidAmt(item);
-  if(p>=item.total&&item.total>0)return'done';
+  if(item.stages.length>0&&item.stages.every(s=>s.paid)&&p>=item.total&&item.total>0)return'done';
   if(p>0)return'partial';
   return'pending';
 }
@@ -279,9 +329,9 @@ function renderSummary(){
   const{totalBudget,totalPaid,totalRemain,pct}=calcTotals();
   document.getElementById('summaryEl').innerHTML=`
   <div class="summary">
-    <div class="metric"><div class="metric-label">총 예산</div><div class="metric-value">${fmt(totalBudget)}</div></div>
-    <div class="metric"><div class="metric-label">결제 완료</div><div class="metric-value success">${fmt(totalPaid)}</div></div>
-    <div class="metric"><div class="metric-label">잔여 결제</div><div class="metric-value danger">${fmt(totalRemain)}</div></div>
+    <div class="metric"><div class="metric-label">총 예산</div><div class="metric-value">${fmtWon(totalBudget)}</div></div>
+    <div class="metric"><div class="metric-label">결제 완료</div><div class="metric-value success">${fmtWon(totalPaid)}</div></div>
+    <div class="metric"><div class="metric-label">잔여 결제</div><div class="metric-value danger">${fmtWon(totalRemain)}</div></div>
     <div class="metric"><div class="metric-label">결제 진행률</div><div class="metric-value info">${pct}%</div></div>
   </div>`;
 }
@@ -295,37 +345,57 @@ function renderSavings(){
     <div class="savings-top">
       <div class="savings-title">🐷 저축 현황</div>
       <div class="savings-edit">
-        <input type="number" id="savingsInput" inputmode="numeric" value="${savings}" placeholder="저축액 입력"/>
+        <input type="text" id="savingsInput" inputmode="numeric" value="${fmtNum(savings)}" oninput="fmtInput(this)"/>
         <button onclick="updateSavings()">업데이트</button>
       </div>
     </div>
     <div class="savings-nums">
-      <div><div class="savings-num-label">현재 저축액</div><div class="savings-num-val good">${fmt(savings)}</div></div>
-      <div><div class="savings-num-label">추가로 필요한 금액</div><div class="savings-num-val ${needMore>0?'bad':'good'}">${needMore>0?'+ '+fmt(needMore):'충분해요 ✓'}</div></div>
+      <div><div class="savings-num-label">현재 저축액</div><div class="savings-num-val good">${fmtWon(savings)}</div></div>
+      <div><div class="savings-num-label">추가로 필요한 금액</div><div class="savings-num-val ${needMore>0?'bad':'good'}">${needMore>0?'+ '+fmtWon(needMore):'충분해요 ✓'}</div></div>
     </div>
     <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
     <div class="progress-label">저축액이 잔여 결제금액의 ${pct}%를 커버합니다</div>
   </div>`;
 }
-
 function updateSavings(){
-  savings=parseInt(document.getElementById('savingsInput').value)||0;
+  savings=parseComma(document.getElementById('savingsInput').value);
   saveItems();render();
 }
 
-function renderTabs(){
+function renderFilters(){
   const cats=[...new Set(items.map(i=>i.cat))];
-  document.getElementById('tabsEl').innerHTML=['전체',...cats].map(t=>
-    `<button class="tab ${activeTab===t?'active':''}" onclick="setTab('${t}')">${EMOJIS[t]||''} ${t}</button>`
-  ).join('');
+  document.getElementById('catTabsEl').innerHTML=[
+    `<button class="tab ${activeCats.size===0?'active':''}" onclick="resetCats()">전체</button>`,
+    ...cats.map(t=>`<button class="tab ${activeCats.has(t)?'active':''}" onclick="toggleCat('${t}')">${EMOJIS[t]||''} ${t}</button>`)
+  ].join('');
+  const statuses=[
+    {key:'done',label:'✅ 결제완료'},
+    {key:'partial',label:'🟡 일부결제'},
+    {key:'pending',label:'⬜ 미결제'},
+  ];
+  document.getElementById('statusTabsEl').innerHTML=[
+    `<button class="tab ${activeStatuses.size===0?'active':''}" onclick="resetStatuses()">전체</button>`,
+    ...statuses.map(s=>`<button class="tab ${activeStatuses.has(s.key)?'active status-'+s.key:''}" onclick="toggleStatus('${s.key}')">${s.label}</button>`)
+  ].join('');
 }
-function setTab(t){activeTab=t;render();}
+function toggleCat(t){if(activeCats.has(t))activeCats.delete(t);else activeCats.add(t);render();}
+function resetCats(){activeCats.clear();render();}
+function toggleStatus(s){if(activeStatuses.has(s))activeStatuses.delete(s);else activeStatuses.add(s);render();}
+function resetStatuses(){activeStatuses.clear();render();}
+
+function getFiltered(){
+  return items.filter(i=>{
+    const catOk=activeCats.size===0||activeCats.has(i.cat);
+    const statusOk=activeStatuses.size===0||activeStatuses.has(overallStatus(i));
+    return catOk&&statusOk;
+  });
+}
 
 function renderItems(){
-  const filtered=activeTab==='전체'?items:items.filter(i=>i.cat===activeTab);
-  document.getElementById('sectionTitle').textContent=activeTab==='전체'?`전체 항목 ${items.length}개`:`${activeTab} ${filtered.length}개`;
+  const filtered=getFiltered();
+
   if(!filtered.length){
-    document.getElementById('itemsEl').innerHTML='<div class="empty"><div class="empty-icon">💌</div><div class="empty-text">항목을 추가해보세요</div></div>';
+    document.getElementById('itemsEl').innerHTML='<div class="empty"><div class="empty-icon">💌</div><div class="empty-text">해당하는 항목이 없어요</div></div>';
     return;
   }
   document.getElementById('itemsEl').innerHTML=filtered.map(item=>{
@@ -335,20 +405,23 @@ function renderItems(){
     const status=overallStatus(item);
     const badge=status==='done'?'<span class="badge badge-done">결제완료</span>':status==='partial'?'<span class="badge badge-partial">일부결제</span>':'<span class="badge badge-pending">미결제</span>';
 
-    function stageHtml(stage,label,sKey){
-      const hasAmt=stage.amt>0;
-      const cls=stage.paid&&hasAmt?'paid':hasAmt&&!stage.paid?'unpaid-has':'';
-      const lblCls=stage.paid&&hasAmt?'done':hasAmt&&!stage.paid?'warn':'';
-      const statusTxt=stage.paid?'완료':hasAmt?'예정':'미입력';
+    const stagesHtml=item.stages.map((st,idx)=>{
+      const hasAmt=st.amt>0;
+      const cls=st.paid&&hasAmt?'paid':hasAmt&&!st.paid?'unpaid-has':'';
+      const lblCls=st.paid&&hasAmt?'done':hasAmt&&!st.paid?'warn':'';
+      const statusTxt=st.paid?'완료':hasAmt?'예정':'미입력';
       return`<div class="stage ${cls}">
-        <div class="stage-header-row">
-          <span class="stage-lbl ${lblCls}">${label} · ${statusTxt}</span>
-          <button class="stage-btn" onclick="openSpModal(${item.id},'${sKey}')">${stage.paid?'수정':'입력'}</button>
+        <div class="stage-row">
+          <span class="stage-lbl ${lblCls}">${st.label||((idx+1)+'차')} · ${statusTxt}</span>
+          <span class="stage-amt ${st.paid&&hasAmt?'done':''}">${hasAmt?fmtWon(st.amt):'—'}</span>
+          <div class="stage-actions">
+            <button class="stage-btn" onclick="openSpModal(${item.id},${idx})">${st.paid?'수정':'입력'}</button>
+            ${item.stages.length>1?`<button class="stage-btn del-btn" onclick="openDeleteStage(${item.id},${idx})">✕</button>`:''}
+          </div>
         </div>
-        <div class="stage-amt ${stage.paid&&hasAmt?'done':''}">${hasAmt?fmt(stage.amt):'—'}</div>
-        <div class="stage-date">${stage.date?'📅 '+stage.date:'날짜 미입력'}${stage.note?' · '+stage.note:''}</div>
+        <div class="stage-meta">${st.date?'📅 '+st.date:'날짜 미입력'}${st.note?' · '+st.note:''}</div>
       </div>`;
-    }
+    }).join('');
 
     return`<div class="item-card">
       <div class="item-top">
@@ -356,34 +429,43 @@ function renderItems(){
         <span class="item-name">${item.name}</span>
         ${badge}
       </div>
-      <div class="stages">
-        ${stageHtml(item.s1,'1차 계약금','s1')}
-        ${stageHtml(item.s2,'2차 잔금','s2')}
-      </div>
+      <div class="stages">${stagesHtml}</div>
+      <button class="add-stage-btn" onclick="addStage(${item.id})">+ 잔금 회차 추가</button>
       <div class="item-totals">
-        <div class="item-total-col"><div class="item-total-label">총 예산</div><div class="item-total-val">${fmt(item.total)}</div></div>
-        <div class="item-total-col"><div class="item-total-label">결제 완료</div><div class="item-total-val green">${fmt(paid)}</div></div>
-        <div class="item-total-col"><div class="item-total-label">잔여</div><div class="item-total-val red">${fmt(remain)}</div></div>
+        <div class="item-total-col"><div class="item-total-label">총 예산</div><div class="item-total-val">${fmtWon(item.total)}</div></div>
+        <div class="item-total-col"><div class="item-total-label">결제 완료</div><div class="item-total-val green">${fmtWon(paid)}</div></div>
+        <div class="item-total-col"><div class="item-total-label">잔여</div><div class="item-total-val red">${fmtWon(remain)}</div></div>
       </div>
       <div class="item-prog-bar"><div class="item-prog-fill" style="width:${pct}%"></div></div>
       <div class="item-prog-label">${pct}% 결제됨</div>
       <div class="item-actions">
         <button class="btn-action" onclick="openEditModal(${item.id})">✏️ 수정</button>
-        <button class="btn-action del" onclick="openDeleteModal(${item.id})">🗑 삭제</button>
+        <button class="btn-action del" onclick="openDeleteItem(${item.id})">🗑 삭제</button>
       </div>
     </div>`;
   }).join('');
 }
 
-function render(){renderSummary();renderSavings();renderTabs();renderItems();}
+function render(){renderSummary();renderSavings();renderFilters();renderItems();}
 
+// ── 잔금 회차 추가 ──
+function addStage(itemId){
+  const item=items.find(i=>i.id===itemId);if(!item)return;
+  const n=item.stages.length+1;
+  // 현재까지 입력된 금액 합계 vs 총 예산으로 잔액 계산
+  const totalEntered=item.stages.reduce((s,st)=>s+st.amt,0);
+  const remaining=Math.max(0,item.total-totalEntered);
+  item.stages.push({label:n+'차 잔금',amt:remaining,date:'',note:'',paid:false});
+  saveItems();render();
+  openSpModal(itemId,item.stages.length-1);
+}
+
+// ── 항목 모달 ──
 function openAddModal(){
   editId=null;
   document.getElementById('modalTitle').textContent='새 항목 추가';
-  ['fName','f1Note','f2Note'].forEach(id=>document.getElementById(id).value='');
-  ['fTotal','f1Amt','f2Amt'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('f1Date').value=today;
-  document.getElementById('f2Date').value='';
+  document.getElementById('fName').value='';
+  document.getElementById('fTotal').value='';
   document.getElementById('fCat').value='예식장';
   document.getElementById('itemModal').classList.add('open');
 }
@@ -393,68 +475,104 @@ function openEditModal(id){
   document.getElementById('modalTitle').textContent='항목 수정';
   document.getElementById('fCat').value=item.cat;
   document.getElementById('fName').value=item.name;
-  document.getElementById('fTotal').value=item.total;
-  document.getElementById('f1Amt').value=item.s1.amt||'';
-  document.getElementById('f1Date').value=item.s1.date||'';
-  document.getElementById('f1Note').value=item.s1.note||'';
-  document.getElementById('f2Amt').value=item.s2.amt||'';
-  document.getElementById('f2Date').value=item.s2.date||'';
-  document.getElementById('f2Note').value=item.s2.note||'';
+  document.getElementById('fTotal').value=fmtNum(item.total);
   document.getElementById('itemModal').classList.add('open');
 }
 function closeItemModal(){document.getElementById('itemModal').classList.remove('open');}
 function saveItem(){
   const name=document.getElementById('fName').value.trim();
-  const total=parseInt(document.getElementById('fTotal').value)||0;
+  const total=parseComma(document.getElementById('fTotal').value);
   if(!name||total<=0)return;
-  const newS1={amt:parseInt(document.getElementById('f1Amt').value)||0,date:document.getElementById('f1Date').value,note:document.getElementById('f1Note').value.trim(),paid:false};
-  const newS2={amt:parseInt(document.getElementById('f2Amt').value)||0,date:document.getElementById('f2Date').value,note:document.getElementById('f2Note').value.trim(),paid:false};
   if(editId){
     const item=items.find(i=>i.id===editId);
-    item.cat=document.getElementById('fCat').value;item.name=name;item.total=total;
-    item.s1={...newS1,paid:item.s1.paid};item.s2={...newS2,paid:item.s2.paid};
+    item.cat=document.getElementById('fCat').value;
+    item.name=name;item.total=total;
   } else {
-    items.push({id:nextId++,cat:document.getElementById('fCat').value,name,total,s1:newS1,s2:newS2});
+    items.push({id:nextId++,cat:document.getElementById('fCat').value,name,total,stages:[
+      {label:'1차 계약금',amt:0,date:'',note:'',paid:false},
+      {label:'2차 잔금',amt:0,date:'',note:'',paid:false},
+    ]});
   }
   closeItemModal();saveItems();render();
 }
 
-function openDeleteModal(id){
-  const item=items.find(i=>i.id===id);if(!item)return;
-  deleteTargetId=id;
-  document.getElementById('deleteMsg').textContent=`"${item.name}" 항목을 삭제할까요? 이 작업은 되돌릴 수 없습니다.`;
-  document.getElementById('deleteModal').classList.add('open');
-}
-function closeDeleteModal(){document.getElementById('deleteModal').classList.remove('open');deleteTargetId=null;}
-function confirmDelete(){
-  if(deleteTargetId===null)return;
-  items=items.filter(i=>i.id!==deleteTargetId);
-  if(activeTab!=='전체'&&!items.some(i=>i.cat===activeTab))activeTab='전체';
-  closeDeleteModal();saveItems();render();
-}
-
-function openSpModal(itemId,stageKey){
+// ── 결제 입력 모달 ──
+function openSpModal(itemId,stageIdx){
   const item=items.find(i=>i.id===itemId);if(!item)return;
-  const stage=item[stageKey];
-  spContext={itemId,stageKey};
-  document.getElementById('spTitle').textContent=`${item.name} — ${stageKey==='s1'?'1차 계약금':'2차 잔금'}`;
-  document.getElementById('spAmt').value=stage.amt||'';
-  document.getElementById('spDate').value=stage.date||today;
-  document.getElementById('spNote').value=stage.note||'';
+  const st=item.stages[stageIdx];
+  spContext={itemId,stageIdx};
+  spPaid=st.paid; // 기존 상태 반영
+  document.getElementById('spTitle').textContent=`${item.name} — ${st.label||(stageIdx+1)+'차'}`;
+  document.getElementById('spAmt').value=st.amt?fmtNum(st.amt):'';
+  document.getElementById('spDate').value=st.date||'';
+  document.getElementById('spNote').value=st.note||'';
+  updateSpPaidUI();
   document.getElementById('spModal').classList.add('open');
 }
-function closeSpModal(){document.getElementById('spModal').classList.remove('open');spContext=null;}
+function toggleSpPaid(){
+  spPaid=!spPaid;
+  updateSpPaidUI();
+}
+function updateSpPaidUI(){
+  const toggle=document.getElementById('spPaidToggle');
+  const knob=document.getElementById('spPaidKnob');
+  const hint=document.getElementById('spPaidHint');
+  if(spPaid){
+    toggle.style.background='var(--green)';
+    knob.style.left='24px';
+    hint.textContent='결제 완료 처리됨';
+    hint.style.color='var(--green)';
+  } else {
+    toggle.style.background='var(--gray-200)';
+    knob.style.left='4px';
+    hint.textContent='결제 완료 시 활성화하세요';
+    hint.style.color='var(--gray-400)';
+  }
+}
+function closeSpModal(){document.getElementById('spModal').classList.remove('open');spContext=null;spPaid=false;}
 function saveStagePayment(){
   if(!spContext)return;
-  const{itemId,stageKey}=spContext;
+  const{itemId,stageIdx}=spContext;
   const item=items.find(i=>i.id===itemId);if(!item)return;
-  const amt=parseInt(document.getElementById('spAmt').value)||0;
+  const amt=parseComma(document.getElementById('spAmt').value);
   if(amt<=0)return;
-  item[stageKey]={amt,date:document.getElementById('spDate').value,note:document.getElementById('spNote').value.trim(),paid:true};
+  item.stages[stageIdx]={
+    ...item.stages[stageIdx],
+    amt,
+    date:document.getElementById('spDate').value,
+    note:document.getElementById('spNote').value.trim(),
+    paid:spPaid  // 토글 상태만 반영
+  };
   closeSpModal();saveItems();render();
 }
 
-// 오버레이 바깥 탭으로 닫기
+// ── 삭제 모달 ──
+function openDeleteItem(id){
+  const item=items.find(i=>i.id===id);if(!item)return;
+  deleteContext={type:'item',id};
+  document.getElementById('deleteMsg').textContent=`"${item.name}" 항목을 삭제할까요? 이 작업은 되돌릴 수 없습니다.`;
+  document.getElementById('deleteModal').classList.add('open');
+}
+function openDeleteStage(itemId,stageIdx){
+  const item=items.find(i=>i.id===itemId);if(!item)return;
+  const st=item.stages[stageIdx];
+  deleteContext={type:'stage',itemId,stageIdx};
+  document.getElementById('deleteMsg').textContent=`"${st.label||(stageIdx+1)+'차'}" 결제 회차를 삭제할까요?`;
+  document.getElementById('deleteModal').classList.add('open');
+}
+function closeDeleteModal(){document.getElementById('deleteModal').classList.remove('open');deleteContext=null;}
+function confirmDelete(){
+  if(!deleteContext)return;
+  if(deleteContext.type==='item'){
+    items=items.filter(i=>i.id!==deleteContext.id);
+    if(activeCats.size>0&&!items.some(i=>activeCats.has(i.cat)))activeCats.clear();
+  } else {
+    const item=items.find(i=>i.id===deleteContext.itemId);
+    if(item)item.stages.splice(deleteContext.stageIdx,1);
+  }
+  closeDeleteModal();saveItems();render();
+}
+
 ['itemModal','spModal','deleteModal'].forEach(id=>{
   document.getElementById(id).addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
 });
